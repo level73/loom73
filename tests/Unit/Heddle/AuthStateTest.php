@@ -6,8 +6,8 @@ namespace Loom73\Tests\Unit\Heddle;
 
 use Loom73\Beam\QueryResult;
 use Loom73\Heddle\Auth;
-use PDO;
 use PHPUnit\Framework\TestCase;
+use PDO;
 use RuntimeException;
 
 /**
