@@ -10,7 +10,9 @@
     "build": "node frontend-src/build.mjs build",
     "build:assets": "node frontend-src/build.mjs optimize",
     "build:deploy": "node frontend-src/build.mjs build",
-    "watch": "node frontend-src/build.mjs watch"
+    "watch": "node frontend-src/build.mjs watch",
+    "test:browser": "playwright test",
+    "test:browser:report": "playwright show-report"
   },
   "devDependencies": {
     "@axe-core/playwright": "4.14.1",
