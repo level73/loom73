@@ -106,7 +106,9 @@ jobs:
           LOOM73_TEST_DB_NAME: loom73_test
           LOOM73_TEST_DB_USER: loom73_test
           LOOM73_TEST_DB_PASSWORD: loom73_test
-        run: npm run test:browser
+        run: |
+          node tests/Fixtures/Browser/prepare-env.mjs
+          npm run test:browser
 
       - name: Upload browser report
         if: ${{ !cancelled() }}
