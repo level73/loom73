@@ -63,6 +63,14 @@ jobs:
           git ls-files -z -- '*.php' | xargs -0 -r -n 1 php -l
           php -l shuttle
 
+      - name: Prepare disposable installation
+        shell: bash
+        run: |
+          instance="$(mktemp -d "${RUNNER_TEMP}/loom73-install-XXXXXXXX")"
+          git archive HEAD | tar -x -C "$instance"
+          ln -s "$GITHUB_WORKSPACE/vendor" "$instance/vendor"
+          echo "LOOM73_TEST_INSTANCE=$instance" >> "$GITHUB_ENV"
+
       - name: Run tests
         env:
           LOOM73_TEST_MYSQL: '1'
