@@ -16,6 +16,22 @@ jobs:
     name: PHP ${{ matrix.php }}
     runs-on: ubuntu-latest
 
+    services:
+      mysql:
+        image: mysql:8.4
+        env:
+          MYSQL_ROOT_PASSWORD: loom73_root_test
+          MYSQL_DATABASE: loom73_test
+          MYSQL_USER: loom73_test
+          MYSQL_PASSWORD: loom73_test
+        ports:
+          - 3306/tcp
+        options: >-
+          --health-cmd="mysql --protocol=TCP -h 127.0.0.1 -uloom73_test -ploom73_test loom73_test -e 'SELECT 1'"
+          --health-interval=10s
+          --health-timeout=5s
+          --health-retries=12
+
     strategy:
       fail-fast: false
       matrix:
@@ -48,4 +64,11 @@ jobs:
           php -l shuttle
 
       - name: Run tests
+        env:
+          LOOM73_TEST_MYSQL: '1'
+          LOOM73_TEST_DB_HOST: '127.0.0.1'
+          LOOM73_TEST_DB_PORT: ${{ job.services.mysql.ports[3306] }}
+          LOOM73_TEST_DB_NAME: loom73_test
+          LOOM73_TEST_DB_USER: loom73_test
+          LOOM73_TEST_DB_PASSWORD: loom73_test
         run: composer test -- --testdox
